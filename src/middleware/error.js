@@ -1,4 +1,5 @@
 const env = require("../config/env");
+const { HttpError } = require("../utils/http");
 
 function notFoundHandler(req, res) {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.path}` });
@@ -20,11 +21,12 @@ function errorHandler(err, req, res, next) {
   const status = err.status && err.status < 600 ? err.status : 500;
   if (status === 500) console.error(err); // unexpected errors only
 
+  // HttpErrors carry messages written for users (e.g. 503 "payment not configured");
+  // anything else that reaches here is unexpected and may leak internals.
+  const expose = err instanceof HttpError || status < 500 || !env.isProduction;
+
   res.status(status).json({
-    message:
-      status >= 500 && env.isProduction
-        ? "Something went wrong. Please try again."
-        : err.message,
+    message: expose ? err.message : "Something went wrong. Please try again.",
     ...(err.details ? { details: err.details } : {}),
   });
 }

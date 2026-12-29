@@ -1,6 +1,6 @@
-# Travel Guru API
+# JR Tour & Travels API
 
-REST API for Travel Guru — tour packages, bookings, custom-tour quotes, payments, guides and admin tools for travel in Bangladesh.
+REST API for JR Tour & Travels — tour packages, bookings, custom-tour quotes, payments, guides and admin tools for travel in Bangladesh.
 
 **Stack:** Node 20+, Express 5, MongoDB (native driver), Firebase Admin (auth), Stripe (payments), Zod (validation).
 

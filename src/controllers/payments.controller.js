@@ -46,7 +46,7 @@ async function createPaymentIntent(req, res) {
       amount,
       currency: env.stripe.currency,
       automatic_payment_methods: { enabled: true },
-      description: `Travel Guru booking ${dto.code}`,
+      description: `JR Tour & Travels booking ${dto.code}`,
       receipt_email: req.user.email || undefined,
       metadata: {
         bookingId: String(booking._id),

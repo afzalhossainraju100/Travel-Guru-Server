@@ -160,7 +160,8 @@ describe("packages", () => {
     });
 
     test("card payment reports not-configured when Stripe keys are missing", async () => {
-      await api.post("/api/payments/create-intent").set(ALICE).send({ bookingId }).expect(503);
+      const res = await api.post("/api/payments/create-intent").set(ALICE).send({ bookingId }).expect(503);
+      assert.match(res.body.message, /not configured/);
     });
 
     test("reviews are blocked before the trip is paid", async () => {
@@ -392,6 +393,40 @@ describe("misc", () => {
       .expect(200);
     assert.equal(res.body.mode, "basic");
     assert.match(res.body.reply, /quote/i);
+  });
+
+  test("assistant fallback describes a named place and admits missing ones", async () => {
+    const ask = async (content) =>
+      (await api.post("/api/ai/chat").send({ messages: [{ role: "user", content }] }).expect(200)).body;
+    await api
+      .post("/api/packages")
+      .set(OWNER)
+      .send({ ...samplePackage, title: "Lawachara Walk", destinationName: "LAWACHARA", features: ["Forest guide"] })
+      .expect(201);
+
+    const known = await ask("What's included in Lawachara?");
+    assert.match(known.reply, /Included: Forest guide/);
+    assert.equal(known.packages.length, 1);
+
+    const missing = await ask("Do you go to Sundarban?");
+    assert.match(missing.reply, /don't have a ready-made Sundarban package/);
+
+    const cheapest = await ask("cheapest trip please");
+    assert.match(cheapest.reply, /Here are some options/);
+
+    // Stored as "Sundarbans", asked for as "Sundarban": must not be denied
+    await api
+      .post("/api/packages")
+      .set(OWNER)
+      .send({ ...samplePackage, title: "Mangrove Cruise", destinationName: "SUNDARBANS", category: "forest" })
+      .expect(201);
+    const plural = await ask("any sundarban tour?");
+    assert.match(plural.reply, /Mangrove Cruise/);
+    assert.doesNotMatch(plural.reply, /don't have/);
+
+    // "team" and "customer" must not trigger the "tea" and "custom" answers
+    const phrase = await ask("Is your customer team friendly?");
+    assert.doesNotMatch(phrase.reply, /Plan a custom tour/);
   });
 
   test("unknown routes return JSON 404", async () => {

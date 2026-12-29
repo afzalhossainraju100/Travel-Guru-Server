@@ -29,7 +29,7 @@ app.use(sanitizeBody);
 app.use("/api", rateLimits.global);
 
 app.get("/", (req, res) => {
-  res.json({ name: "Travel Guru API", status: "ok", docs: "/api/health" });
+  res.json({ name: "JR Tour & Travels API", status: "ok", docs: "/api/health" });
 });
 
 app.use("/api", routes);

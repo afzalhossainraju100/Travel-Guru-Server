@@ -11,7 +11,7 @@ try {
 
 if (require.main === module && !process.env.VERCEL) {
   app.listen(env.port, () => {
-    console.log(`Travel Guru API listening on http://localhost:${env.port}`);
+    console.log(`JR Tour & Travels API listening on http://localhost:${env.port}`);
   });
 }
 

@@ -1,0 +1,11 @@
+# The Vercel CLI does not read .gitignore — keep secrets and dev-only files out of uploads.
+# Production config lives in Vercel → Project → Settings → Environment Variables.
+.env
+.env.*
+!.env.example
+*firebase-adminsdk*.json
+*service-account*.json
+node_modules
+tests
+.vscode
+*.log

@@ -45,7 +45,7 @@ const env = {
     model: process.env.AI_MODEL || "llama-3.3-70b-versatile",
   },
 
-  supportPhone: process.env.SUPPORT_PHONE || "+880 1516503901",
+  supportPhone: process.env.SUPPORT_PHONE || "01782-258335",
 };
 
 module.exports = env;

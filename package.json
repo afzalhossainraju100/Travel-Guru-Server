@@ -15,7 +15,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "Travel Guru REST API — Express 5, MongoDB, Firebase Auth, Stripe",
+  "description": "JR Tour & Travels REST API — Express 5, MongoDB, Firebase Auth, Stripe",
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^17.4.1",

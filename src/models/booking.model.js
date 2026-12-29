@@ -54,7 +54,7 @@ const ACTIVE_STATUSES = [
 ];
 
 const newBookingCode = () =>
-  `TG-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+  `JR-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 
 const actorOf = (user) => ({
   userId: user._id,

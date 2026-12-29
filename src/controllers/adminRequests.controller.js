@@ -106,7 +106,7 @@ async function review(req, res, decision) {
       decision === STATUS.APPROVED ? "Admin access approved" : "Admin access request declined",
     message:
       decision === STATUS.APPROVED
-        ? "You are now an admin. Open the dashboard to start managing Travel Guru."
+        ? "You are now an admin. Open the dashboard to start managing JR Tour & Travels."
         : `Your request was declined.${req.body.note ? ` Note: ${req.body.note}` : ""}`,
     link: "/dashboard",
     type: decision === STATUS.APPROVED ? "success" : "error",

@@ -169,7 +169,7 @@ const blogBody = z.object({
   thumbnail: optionalUrl,
   videoUrl: optionalUrl.refine((v) => v !== "", "Video URL is required"),
   duration: text(20).default(""),
-  author: text(80).default("Travel Guru"),
+  author: text(80).default("JR Tour & Travels"),
 });
 
 // ---------- guides ----------
